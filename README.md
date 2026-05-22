@@ -1,10 +1,7 @@
 # Windsurf
+> Forked from [`cursor-recent-projects`](https://github.com/raycast/extensions/tree/main/extensions/cursor-recent-projects)
 
 Control Windsurf directly from Raycast
-
-[![raycast-cross-extension-badge]][raycast-cross-extension-link]
-
-![Windsurf screenshot](./metadata/cursor-1.png)
 
 ## What is this extension
 
