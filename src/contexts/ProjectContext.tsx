@@ -1,0 +1,59 @@
+import { open, showHUD } from "@raycast/api";
+import { callbackLaunchCommand } from "raycast-cross-extension";
+import { createContext, type ReactNode, useContext } from "react";
+import { runAppleScriptSync } from "run-applescript";
+import type { LaunchContext } from "../integrations/types";
+import { run } from "../integrations/windsurf-directory";
+
+interface ProjectContextType {
+  openProject: (uri: string, closeOtherWindows: boolean) => Promise<void>;
+}
+
+const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
+
+export function ProjectProvider({ children, launchContext }: { children: ReactNode; launchContext?: LaunchContext }) {
+  const openProject = async (uri: string, closeOtherWindows: boolean) => {
+    try {
+      if (closeOtherWindows) {
+        runAppleScriptSync(`
+            tell application "System Events"
+              tell process "Windsurf"
+                repeat while window 1 exists
+                  click button 1 of window 1
+                end repeat
+              end tell
+            end tell
+            `);
+      }
+      await open(uri, "Windsurf");
+
+      const { windsurfDirectory, callbackLaunchOptions } = launchContext || {};
+
+      if (windsurfDirectory && windsurfDirectory.ruleContent) {
+        await run(uri, {
+          ruleContent: windsurfDirectory.ruleContent,
+          replace: windsurfDirectory.replace,
+        });
+      }
+      if (callbackLaunchOptions) {
+        callbackLaunchCommand(callbackLaunchOptions, {
+          // TODO should be determined what we want to expose
+          projectPath: uri.split("file://").slice(1).join("/"),
+        });
+      }
+    } catch (error) {
+      console.error("Error opening project:", error);
+      await showHUD("Failed to open project");
+    }
+  };
+
+  return <ProjectContext.Provider value={{ openProject }}>{children}</ProjectContext.Provider>;
+}
+
+export function useProject() {
+  const context = useContext(ProjectContext);
+  if (context === undefined) {
+    throw new Error("useProject must be used within a ProjectProvider");
+  }
+  return context;
+}

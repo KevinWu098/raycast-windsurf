@@ -1,0 +1,43 @@
+# Windsurf Changelog
+
+## [Windsurf Migration] - 2026-05-22
+
+- Fork and adapt the Cursor Recent Projects extension for Windsurf
+- Update all app references from Cursor to Windsurf
+- Change state DB path to `~/Library/Application Support/Windsurf/User/globalStorage/state.vscdb`
+- Change extensions directory to `~/.windsurf/extensions`
+- Change CLI path to `/Applications/Windsurf.app/Contents/Resources/app/bin/windsurf`
+- Update rules file from `.cursorrules` to `.windsurfrules`
+- Update cross-extension launch context from `cursorDirectory` to `windsurfDirectory`
+- Add Windsurf icon asset
+
+## [Add Keyboard Shortcut and Missing Icon] - 2026-05-16
+
+- Add a dedicated Windsurf icon asset for Raycast action icons
+- Use the shared icon asset for project open actions
+- Add the standard remove shortcut to uninstall extension actions
+
+## [Update] - 2026-01-14
+
+- Update description
+
+## [Updated README] - 2025-02-26
+
+## [Git Branch] - 2025-02-14
+
+- Display the current Git branch for recent projects in `Search Recent Projects` command as in [VSCode](https://www.raycast.com/thomas/visual-studio-code) extension
+
+## [Documentations] - 2024-10-15
+
+- Correct extension title in readme and changelog
+- Add extension slogan below the title
+- Add a badge for the Raycast Cross-Extension Conventions
+- Add documentation for the Cross-Extension usage
+
+## [Features] - 2024-10-11
+
+- Add integration with [Cursor Directory](https://www.raycast.com/escwxyz/cursor-directory)
+
+## [Initial Version] - 2024-09-25
+
+- Add similar [VSCode](https://www.raycast.com/thomas/visual-studio-code) commands for Cursor
